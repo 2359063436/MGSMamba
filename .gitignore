@@ -1,0 +1,36 @@
+node_modules/
+dist/
+.vscode/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+
+# Build artifacts
+build/
+*.egg-info/
+*.so
+*.o
+.ninja_deps
+.ninja_log
+build.ninja
+.history/
+
+# Local environments and logs
+.env
+.venv/
+env/
+venv/
+*.log
+
+# Datasets, training outputs, and checkpoints
+data/
+experiments/
+outputs/
+robustness_results/
+*.pth
+*.pt
+*.ckpt
+*.dat
+h5_files/

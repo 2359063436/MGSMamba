@@ -1,0 +1,45 @@
+optimizer : {
+  type: AdamW,
+  kwargs: {
+  lr : 0.001,
+  weight_decay : 0.0
+}}
+
+scheduler: {
+  type: CosLR,
+  kwargs: {
+    epochs: 100,
+    initial_epochs : 5
+}}
+
+dataset : {
+  train : { _base_: cfgs/dataset_configs/ModelNet40.yaml,
+            others: {subset: 'train'}},
+  val : { _base_: cfgs/dataset_configs/ModelNet40.yaml,
+            others: {subset: 'test'}},
+  test : { _base_: cfgs/dataset_configs/ModelNet40.yaml,
+            others: {subset: 'test'}}}
+model : {
+  NAME: Mamba3D,
+  trans_dim: 384,
+  depth: 12,
+  drop_path_rate: 0.1,
+  cls_dim: 40,
+  num_heads: 6,
+  group_size: 32,
+  num_group: 128,
+  encoder_dims: 384,
+  bimamba_type: "v2",
+  center_local_k: 4,
+  ordering: False,
+  label_smooth: 0.0,
+  lr_ratio_cls: 1.,
+  lr_ratio_lfa: 1.,
+}
+
+npoints: 1024
+total_bs : 32
+step_per_update : 1
+max_epoch : 100
+grad_norm_clip : 10
+disable_train_aug: true
